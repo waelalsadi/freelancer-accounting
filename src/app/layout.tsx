@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
   title: "محاسبة الحر - نظام محاسبي للفري لانسر",
@@ -13,8 +14,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <body className="font-sans bg-gray-50 text-gray-900 antialiased">
-        {children}
+      <body className="antialiased" style={{ background: '#f9fafc' }}>
+        <div className="flex min-h-screen">
+          <Navbar />
+          <main className="flex-1" style={{ marginRight: '260px' }}>
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );
